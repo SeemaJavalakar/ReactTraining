@@ -1,15 +1,16 @@
 import { useState } from "react";
 
-
-
 function App() {
 
   const [counter,setcount] = useState(5);
   
-
   const addValue = () => {
     console.log(`value added`,Date.now());
-    counter<20 ?  setcount(counter+1) : document.querySelector('#message').innerHTML = "The value cannot be greater than 20"
+    counter<20 ?  setcount(counter+1) : document.querySelector('#message').innerHTML = "The value cannot be greater than 20";
+
+    //setter method also accept a callback function where we can refer prevoius values.
+
+    setcount((prevcount)=>prevcount+1);
   }
 
   function subtractCounter(){
